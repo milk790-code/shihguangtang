@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>拾光堂｜網路競爭力診斷</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+:root{
+  --ink:#0A0A0A;--card:#161616;--card2:#1E1E1E;
+  --amber:#C07830;--amber-glow:rgba(192,120,48,0.15);
+  --cream:#EDE5D5;--dim:#7A7060;
+  --red:#B83A2A;--red-glow:rgba(184,58,42,0.15);
+  --green:#3D7A52;--border:rgba(255,255,255,0.07)
+}
+body{background:var(--ink);color:var(--cream);font-family:'Noto Sans TC',sans-serif;max-width:430px;margin:0 auto;overflow-x:hidden}
+
+/* HEADER */
+.hd{padding:28px 20px 22px;border-bottom:1px solid var(--border)}
+.hd-badge{display:inline-flex;align-items:center;gap:6px;background:var(--red-glow);border:1px solid rgba(184,58,42,0.35);border-radius:20px;padding:5px 12px;font-size:11px;color:var(--red);margin-bottom:14px}
+.hd-dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.hd-title{font-family:'Noto Serif TC',serif;font-size:24px;font-weight:900;line-height:1.35;margin-bottom:8px}
+.hd-sub{font-size:12px;color:var(--dim);line-height:1.6}
+
+/* SECTION */
+.sec{padding:28px 20px;border-bottom:1px solid var(--border)}
+.sec-tag{font-size:10px;letter-spacing:.18em;color:var(--amber);text-transform:uppercase;margin-bottom:14px}
+.sec-h{font-family:'Noto Serif TC',serif;font-size:19px;font-weight:700;line-height:1.45;margin-bottom:20px}
+
+/* BIG METRICS */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.mcard{background:var(--card);border-radius:14px;padding:18px 16px;border:1px solid var(--border)}
+.mcard.full{grid-column:1/-1}
+.mnum{font-family:'Noto Serif TC',serif;font-size:44px;font-weight:900;line-height:1;color:var(--red);margin-bottom:8px}
+.mnum.amber{color:var(--amber)}
+.mlabel{font-size:11px;color:var(--dim);line-height:1.5}
+
+/* TABLE */
+.tbl{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--border)}
+.tbl-head{display:grid;grid-template-columns:1fr 1.1fr 1fr;background:var(--card2);padding:11px 14px}
+.tbl-hc{font-size:11px;font-weight:700;color:var(--dim);text-align:center}
+.tbl-hc:first-child{text-align:left}
+.tbl-row{display:grid;grid-template-columns:1fr 1.1fr 1fr;padding:11px 14px;border-top:1px solid var(--border);align-items:center}
+.tbl-lbl{font-size:12px;color:var(--dim)}
+.tbl-val{font-size:13px;font-weight:700;text-align:center}
+.good{color:var(--green)}.bad{color:var(--red)}.mid{color:var(--amber)}
+
+/* WASTE */
+.waste{background:linear-gradient(135deg,#150A08,#1C1010);border:1px solid rgba(184,58,42,.28);border-radius:14px;padding:22px;margin-bottom:12px}
+.waste-amt{font-family:'Noto Serif TC',serif;font-size:38px;font-weight:900;color:var(--red);margin-bottom:4px}
+.waste-lbl{font-size:11px;color:var(--dim);margin-bottom:12px}
+.waste-arrow{font-size:22px;color:var(--dim);margin-bottom:12px}
+.waste-text{font-size:12px;color:var(--dim);line-height:1.75}
+.waste-text b{color:var(--cream)}
+
+/* MARKET */
+.market-box{background:var(--card);border-radius:14px;padding:22px;border:1px solid var(--border)}
+.big-center{font-family:'Noto Serif TC',serif;font-size:58px;font-weight:900;color:var(--amber);text-align:center;line-height:1}
+.big-unit{font-size:28px}
+.big-sub{text-align:center;font-size:11px;color:var(--dim);margin:6px 0 18px}
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid var(--border);font-size:13px}
+.sr-lbl{color:var(--dim)}
+.sr-val{font-weight:700}
+
+/* ASSET LIST */
+.asset-item{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--border);align-items:flex-start}
+.asset-icon{width:36px;height:36px;border-radius:10px;background:var(--amber-glow);border:1px solid rgba(192,120,48,.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;margin-top:2px}
+.asset-title{font-size:14px;font-weight:700;margin-bottom:4px}
+.asset-desc{font-size:12px;color:var(--dim);line-height:1.6}
+
+/* BLUR BOX */
+.blur-box{background:var(--card);border-radius:14px;border:1px solid var(--border);overflow:hidden;position:relative}
+.blur-item{font-size:13px;padding:13px 16px;border-bottom:1px solid var(--border);filter:blur(5px);user-select:none;pointer-events:none;color:var(--cream)}
+.blur-item:last-child{border:none}
+.blur-cover{position:absolute;inset:0;background:linear-gradient(180deg,transparent 10%,rgba(22,22,22,.97) 60%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:22px;gap:8px}
+.blur-hint{font-size:12px;color:var(--amber);letter-spacing:.06em}
+.blur-hint2{font-size:11px;color:var(--dim)}
+
+/* SOLUTION */
+.sol-sec{padding:28px 20px;background:linear-gradient(180deg,#0A0A0A,#110C06);border-bottom:1px solid var(--border)}
+
+/* CTA */
+.cta-sec{padding:28px 20px 44px}
+.cta-badge{display:inline-block;background:var(--amber-glow);border:1px solid rgba(192,120,48,.4);border-radius:20px;padding:5px 14px;font-size:11px;color:var(--amber);margin-bottom:18px}
+.cta-h{font-family:'Noto Serif TC',serif;font-size:26px;font-weight:900;line-height:1.4;margin-bottom:14px}
+.cta-desc{font-size:14px;color:var(--dim);line-height:1.8;margin-bottom:26px}
+.cta-promise{background:var(--card);border-radius:14px;padding:18px;border:1px solid rgba(192,120,48,.3)}
+.cta-p-tag{font-size:10px;color:var(--amber);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.cta-p-text{font-family:'Noto Serif TC',serif;font-size:17px;font-weight:700;line-height:1.6}
+
+/* NOTE */
+.note{font-size:12px;color:var(--dim);line-height:1.7;padding:14px;background:rgba(255,255,255,.025);border-radius:10px;border-left:2px solid var(--amber);margin-top:14px}
+.note b{color:var(--cream)}
+
+.divider{height:1px;background:var(--border)}
+.footer{padding:18px;text-align:center;font-size:10px;color:var(--dim);opacity:.45;letter-spacing:.08em}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <div class="hd-badge"><div class="hd-dot"></div>數位健檢 · 問題發現</div>
+  <div class="hd-title">拾光堂豆花研制所的<br>網路現況，你知道嗎？</div>
+  <div class="hd-sub">2026年6月 · 三重在地甜品市場競爭分析</div>
+</div>
+
+<!-- S1 診斷數字 -->
+<div class="sec">
+  <div class="sec-tag">診斷結果</div>
+  <div class="sec-h">有人花了30分鐘調查你的店。<br>以下是找到的東西。</div>
+  <div class="grid2">
+    <div class="mcard">
+      <div class="mnum amber">4.7★</div>
+      <div class="mlabel">你的 Google 評分<br>（比稅捐處豆花 4.5 還高）</div>
+    </div>
+    <div class="mcard">
+      <div class="mnum">40</div>
+      <div class="mlabel">評論則數<br>（稅捐處 1,600+，你是 1/40）</div>
+    </div>
+    <div class="mcard full">
+      <div class="mnum amber" style="font-size:36px">357</div>
+      <div class="mlabel">三個月前那篇新聞稿的最高觀看數<br>5個媒體同步刊登，合計瀏覽上限</div>
+    </div>
+  </div>
+  <div class="note">你的東西夠好——<b>4.7 分比 30 年老店還高</b>。問題不是品質，是知道你的人太少、搜尋找不到你。那篇新聞稿換到 357 次觀看，錢花了卻什麼資產都沒留下。</div>
+</div>
+
+<!-- S2 競品對比 -->
+<div class="sec">
+  <div class="sec-tag">市場現況</div>
+  <div class="sec-h">你的對手今天長這樣。<br>你呢？</div>
+  <div class="tbl">
+    <div class="tbl-head">
+      <div class="tbl-hc"></div>
+      <div class="tbl-hc">稅捐處豆花</div>
+      <div class="tbl-hc bad">拾光堂</div>
+    </div>
+    <div class="tbl-row">
+      <div class="tbl-lbl">Google評分</div>
+      <div class="tbl-val mid">4.5 ★</div>
+      <div class="tbl-val good">4.7 ★</div>
+    </div>
+    <div class="tbl-row">
+      <div class="tbl-lbl">評論數量</div>
+      <div class="tbl-val good">1,600+</div>
+      <div class="tbl-val bad">約 40 則</div>
+    </div>
+    <div class="tbl-row">
+      <div class="tbl-lbl">搜尋「三重豆花」</div>
+      <div class="tbl-val good"># 1</div>
+      <div class="tbl-val bad">找不到你</div>
+    </div>
+    <div class="tbl-row">
+      <div class="tbl-lbl">冷凍宅配電商</div>
+      <div class="tbl-val mid">沒在做</div>
+      <div class="tbl-val good">空著等你搶</div>
+    </div>
+    <div class="tbl-row">
+      <div class="tbl-lbl">線上回購名單</div>
+      <div class="tbl-val bad">無</div>
+      <div class="tbl-val good">可建立</div>
+    </div>
+  </div>
+  <div class="note">稅捐處豆花開業 30 年，沒有廣告，靠口碑把位置守死。<br><b>但他有一件事做不到，而你可以。</b></div>
+</div>
+
+<!-- S3 市場 -->
+<div class="sec">
+  <div class="sec-tag">市場機會</div>
+  <div class="sec-h">三重有這麼多人，<br>今天找不到你。</div>
+  <div class="market-box">
+    <div class="big-center">38.2<span class="big-unit">萬</span></div>
+    <div class="big-sub">三重區人口，你家附近的潛在客人</div>
+    <div class="stat-row"><span class="sr-lbl">15–64歲消費主力</span><span class="sr-val amber">71.7%</span></div>
+    <div class="stat-row"><span class="sr-lbl">搜尋「三重豆花推薦」</span><span class="sr-val bad">找不到你</span></div>
+    <div class="stat-row"><span class="sr-lbl">三重外送豆花市場</span><span class="sr-val good">完全沒人在搶</span></div>
+    <div class="stat-row"><span class="sr-lbl">夏季外送高峰時段</span><span class="sr-val">傍晚 6–10 點</span></div>
+  </div>
+</div>
+
+<!-- S4 錢去哪了 -->
+<div class="sec">
+  <div class="sec-tag">問題根源</div>
+  <div class="sec-h">之前花的那些錢，<br>沒有留下任何可以累積的東西。</div>
+  <div class="waste">
+    <div class="waste-lbl">推估已投入行銷費用</div>
+    <div class="waste-amt">NT$ 1.5–3 萬</div>
+    <div class="waste-arrow">↓</div>
+    <div class="waste-text">
+      換到 <b>5 個內容農場</b> 同步轉載<br>
+      最高觀看數：<b>357 人</b><br>
+      那筆錢新增的評論：<b>0 則</b><br>
+      外送訂單帶入：<b>查無數據</b><br><br>
+      這些文章沒有 SEO 效果，流量不會累積，<br>六個月後在搜尋引擎上找不到。<br>
+      錢消失了，但<b>什麼資產都沒有留下</b>。
+    </div>
+  </div>
+  <div class="note">這不是你的錯，是找到的那些人不對。他們賣的是「曝光的感覺」，而不是有效果的工具。</div>
+</div>
+
+<!-- S5 你有的東西 -->
+<div class="sol-sec">
+  <div class="sec-tag">機會在哪</div>
+  <div class="sec-h">你的產品和故事是真的。<br>缺的是讓人找到你的系統。</div>
+  <div class="asset-item">
+    <div class="asset-icon">🫘</div>
+    <div><div class="asset-title">稅捐處沒有的東西</div><div class="asset-desc">手工厚切黑糖粉粿、天然無添加、可以坐下來的空間——這是老店做不到的質感，也是年輕客群願意為之付費的差距。</div></div>
+  </div>
+  <div class="asset-item">
+    <div class="asset-icon">🛵</div>
+    <div><div class="asset-title">外送市場沒有人在搶</div><div class="asset-desc">三重最強的豆花競品明確表示不做外送。foodpanda / Uber Eats 上「三重豆花」幾乎是空白，這個位置現在可以直接佔下來。</div></div>
+  </div>
+  <div class="asset-item">
+    <div class="asset-icon">🧊</div>
+    <div><div class="asset-title">冷凍芋圓能賣全台，不只三重</div><div class="asset-desc">內用有座位天花板、看天氣；冷凍芋圓宅配沒有。同一鍋手工，多開一條賣到外縣市的收入線——這是稅捐處這種老店不會碰的事。</div></div>
+  </div>
+  <div class="asset-item">
+    <div class="asset-icon">📖</div>
+    <div><div class="asset-title">有說服力的品牌故事</div><div class="asset-desc">「我們堅持自己煮，這不是選擇，而是信念。」這句話是真實的品牌資產，只是目前沒有放到對的地方讓對的人看到。</div></div>
+  </div>
+
+  <div style="font-size:13px;color:var(--dim);margin:20px 0 14px">我們幫拾光堂規劃兩條腿——<br><b style="color:var(--cream)">在地把店坐滿，冷凍芋圓打破天花板：</b></div>
+
+  <div class="blur-box">
+    <div class="blur-item">在地・01 · 外送平台快速上架 + 套餐加購設計</div>
+    <div class="blur-item">在地・02 · 4.7★ 好評從 40 則衝刺，搜尋找得到你</div>
+    <div class="blur-item">放大・03 · 冷凍芋圓宅配官網 + 綠界 / LINE Pay 金流</div>
+    <div class="blur-item">放大・04 · 黑貓低溫冷鏈 + 全台回購名單</div>
+    <div class="blur-item">放大・05 · IG / FB 內容產線，導流到你自己的店</div>
+    <div class="blur-cover">
+      <div class="blur-hint">完整方案，今晚談完全部打開</div>
+      <div class="blur-hint2">目標：第一個月就能看到不一樣</div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-sec">
+  <div class="cta-badge">30 天內可以改變</div>
+  <div class="cta-h">拾光堂的豆花值得<br>被三重人找到。</div>
+  <div class="cta-desc">你不需要再花錢買沒有用的新聞稿。<br>你需要的是讓每一分錢都留下可以累積的資產——評論、口碑、搜尋排名、復購名單。<br><br>這些，第一個月就能開始。</div>
+  <div class="cta-promise">
+    <div class="cta-p-tag">我們的承諾</div>
+    <div class="cta-p-text">30 天內，讓搜尋「三重豆花」的人找到你，<br>並把冷凍芋圓變成第二條收入線。</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+<div class="footer">CONFIDENTIAL · 行銷顧問獨立調查 · 2026.06 · 修正版</div>
+</body>
+</html>

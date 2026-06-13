@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光堂｜冷凍芋圓宅配・全台到府</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+:root{
+  --ink:#18100A;--ink2:#231710;
+  --cream:#FBF5E8;--cream2:#F3E8D0;
+  --amber:#B87028;--amber-l:#D8903A;
+  --brown:#5C3820;--brown-l:#8C5C38;
+  --matcha:#4A7040;
+  --border-d:rgba(255,255,255,.08);--border-l:rgba(90,50,20,.12)
+}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'Noto Sans TC',sans-serif;overflow-x:hidden;max-width:480px;margin:0 auto;position:relative}
+
+/* DEMO RIBBON */
+.demo-ribbon{background:var(--matcha);color:#fff;text-align:center;font-size:11px;padding:6px 12px;letter-spacing:.04em;font-weight:500}
+.demo-ribbon b{font-weight:700}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(24,16,10,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-d);display:flex;justify-content:space-between;align-items:center;padding:13px 18px}
+.nav-logo{font-family:'Noto Serif TC',serif;font-size:16px;font-weight:900;color:var(--cream);letter-spacing:.04em}
+.nav-logo span{color:var(--amber-l)}
+.nav-cart{position:relative;background:var(--amber);border:none;border-radius:20px;padding:8px 14px 8px 12px;font-size:13px;font-weight:700;color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+.cart-count{position:absolute;top:-6px;right:-6px;background:var(--red,#B83A2A);color:#fff;min-width:18px;height:18px;border-radius:9px;font-size:11px;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid var(--ink)}
+
+/* HERO */
+.hero{background:var(--ink);padding:46px 22px 40px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 25% 70%,rgba(180,110,40,.2) 0%,transparent 58%),radial-gradient(ellipse at 85% 10%,rgba(92,56,32,.34) 0%,transparent 50%)}
+.hero-eyebrow{font-size:11px;letter-spacing:.2em;color:var(--amber-l);text-transform:uppercase;margin-bottom:16px;position:relative}
+.hero-h1{font-family:'Noto Serif TC',serif;font-size:clamp(32px,8.5vw,46px);font-weight:900;color:var(--cream);line-height:1.28;margin-bottom:16px;position:relative}
+.hero-h1 em{font-style:normal;color:var(--amber-l)}
+.hero-sub{font-size:14px;color:rgba(235,220,195,.7);line-height:1.85;max-width:340px;margin-bottom:24px;position:relative}
+.trust-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px;position:relative}
+.trust{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:6px 12px;font-size:11px;color:rgba(235,220,195,.82)}
+.trust b{color:var(--amber-l)}
+.star{color:#E8B23A}
+.hero-cta{display:inline-flex;align-items:center;gap:8px;background:var(--amber);color:#fff;border:none;border-radius:28px;padding:15px 30px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none;position:relative}
+.hero-cta:hover{background:var(--amber-l)}
+
+/* SECTION GENERIC */
+.section-header{text-align:center;margin-bottom:30px}
+.section-tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px}
+.section-h{font-family:'Noto Serif TC',serif;font-size:25px;font-weight:900;line-height:1.4}
+
+/* PRODUCTS */
+.products{background:var(--ink2);padding:50px 18px}
+.products .section-tag{color:var(--amber-l)}
+.products .section-h{color:var(--cream)}
+.product-grid{display:flex;flex-direction:column;gap:14px;max-width:420px;margin:0 auto}
+.pcard{background:rgba(255,255,255,.04);border:1px solid var(--border-d);border-radius:18px;padding:18px;display:flex;gap:14px;align-items:flex-start}
+.pcard-emoji{width:60px;height:60px;border-radius:14px;background:rgba(184,112,40,.15);border:1px solid rgba(184,112,40,.25);display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0}
+.pcard-body{flex:1;min-width:0}
+.pcard-name{font-family:'Noto Serif TC',serif;font-size:17px;font-weight:700;color:var(--cream);margin-bottom:3px}
+.pcard-badge{display:inline-block;background:rgba(184,112,40,.2);border:1px solid rgba(184,112,40,.3);border-radius:10px;padding:2px 8px;font-size:10px;color:var(--amber-l);margin-bottom:7px}
+.pcard-desc{font-size:12px;color:rgba(200,185,165,.62);line-height:1.6;margin-bottom:10px}
+.pcard-foot{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pcard-price{font-family:'Noto Serif TC',serif;font-size:19px;font-weight:900;color:var(--amber-l);white-space:nowrap}
+.pcard-price small{font-size:11px;font-weight:400;color:rgba(200,185,165,.5)}
+.add-btn{background:var(--amber);color:#fff;border:none;border-radius:20px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;transition:transform .1s}
+.add-btn:active{transform:scale(.94)}
+
+/* BUNDLE */
+.bundle{background:linear-gradient(135deg,#1d1208,#251606);border:1px solid rgba(184,112,40,.3);border-radius:18px;padding:20px;max-width:420px;margin:16px auto 0;text-align:center}
+.bundle-tag{font-size:11px;color:var(--amber-l);letter-spacing:.1em;margin-bottom:8px}
+.bundle-h{font-family:'Noto Serif TC',serif;font-size:18px;font-weight:700;color:var(--cream);margin-bottom:6px}
+.bundle-sub{font-size:12px;color:rgba(200,185,165,.6);line-height:1.6;margin-bottom:14px}
+.bundle-price{font-family:'Noto Serif TC',serif;font-size:26px;font-weight:900;color:var(--amber-l);margin-bottom:14px}
+.bundle-price del{font-size:15px;color:rgba(200,185,165,.4);font-weight:400;margin-right:8px}
+
+/* HOW */
+.how{background:var(--cream);padding:50px 22px}
+.how .section-tag{color:var(--brown-l)}
+.how .section-h{color:var(--ink)}
+.steps{display:flex;flex-direction:column;gap:14px;max-width:420px;margin:0 auto}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--cream2);border:1px solid var(--border-l);border-radius:14px;padding:16px}
+.step-num{width:34px;height:34px;border-radius:50%;background:var(--amber);color:#fff;font-family:'Noto Serif TC',serif;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-title{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.step-desc{font-size:12px;color:var(--brown-l);line-height:1.6}
+
+/* OWN ASSET */
+.own{background:var(--ink);padding:50px 22px;text-align:center}
+.own-tag{font-size:11px;letter-spacing:.2em;color:var(--amber-l);text-transform:uppercase;margin-bottom:18px}
+.own-quote{font-family:'Noto Serif TC',serif;font-size:clamp(20px,5.5vw,28px);font-weight:900;color:var(--cream);line-height:1.5;max-width:380px;margin:0 auto 18px}
+.own-quote em{font-style:normal;color:var(--amber-l)}
+.own-body{font-size:13px;color:rgba(200,185,165,.6);line-height:1.85;max-width:340px;margin:0 auto}
+
+/* FOOTER */
+footer{background:var(--ink2);padding:42px 22px 36px;text-align:center;border-top:1px solid var(--border-d)}
+.footer-logo{font-family:'Noto Serif TC',serif;font-size:21px;font-weight:900;color:var(--cream);margin-bottom:8px}
+.footer-logo span{color:var(--amber-l)}
+.footer-tagline{font-size:12px;color:rgba(200,185,165,.5);margin-bottom:24px;line-height:1.7}
+.footer-btn{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid var(--border-d);border-radius:24px;padding:12px 22px;font-size:13px;color:var(--cream);text-decoration:none;font-weight:500}
+
+/* CART DRAWER */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:200}
+.cart-overlay.open{opacity:1;pointer-events:auto}
+.cart-drawer{position:fixed;bottom:0;left:50%;transform:translateX(-50%) translateY(100%);width:100%;max-width:480px;background:var(--ink);border-radius:20px 20px 0 0;z-index:201;transition:transform .3s cubic-bezier(.3,.7,.3,1);max-height:82vh;display:flex;flex-direction:column;border-top:1px solid var(--border-d)}
+.cart-drawer.open{transform:translateX(-50%) translateY(0)}
+.cart-hd{padding:18px 20px 14px;border-bottom:1px solid var(--border-d);display:flex;justify-content:space-between;align-items:center}
+.cart-hd-title{font-family:'Noto Serif TC',serif;font-size:18px;font-weight:700;color:var(--cream)}
+.cart-close{background:none;border:none;color:rgba(235,220,195,.6);font-size:24px;cursor:pointer;line-height:1;padding:0 4px}
+.cart-items{overflow-y:auto;padding:8px 20px;flex:1}
+.cart-empty{text-align:center;color:rgba(235,220,195,.4);font-size:14px;padding:40px 0}
+.ci{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--border-d)}
+.ci-emoji{font-size:28px;width:44px;text-align:center;flex-shrink:0}
+.ci-body{flex:1;min-width:0}
+.ci-name{font-size:13px;font-weight:700;color:var(--cream);margin-bottom:2px}
+.ci-price{font-size:12px;color:var(--amber-l)}
+.qty{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.qty-btn{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.08);border:1px solid var(--border-d);color:var(--cream);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1}
+.qty-n{font-size:14px;font-weight:700;color:var(--cream);min-width:18px;text-align:center}
+.cart-ft{padding:16px 20px 22px;border-top:1px solid var(--border-d)}
+.ship-note{font-size:12px;color:var(--matcha);text-align:center;margin-bottom:12px;font-weight:500}
+.ship-note.far{color:rgba(235,220,195,.5)}
+.cart-total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.cart-total-lbl{font-size:13px;color:rgba(235,220,195,.6)}
+.cart-total-val{font-family:'Noto Serif TC',serif;font-size:26px;font-weight:900;color:var(--amber-l)}
+.checkout-btn{width:100%;background:var(--amber);color:#fff;border:none;border-radius:26px;padding:16px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+.checkout-btn:active{transform:scale(.99)}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--matcha);color:#fff;padding:11px 22px;border-radius:24px;font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:all .25s;z-index:300;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* CHECKOUT MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);opacity:0;pointer-events:none;transition:opacity .25s;z-index:400;display:flex;align-items:center;justify-content:center;padding:24px}
+.modal-overlay.open{opacity:1;pointer-events:auto}
+.modal{background:var(--ink);border:1px solid var(--border-d);border-radius:20px;max-width:360px;width:100%;padding:28px 24px;text-align:center}
+.modal-emoji{font-size:42px;margin-bottom:14px}
+.modal-h{font-family:'Noto Serif TC',serif;font-size:20px;font-weight:900;color:var(--cream);margin-bottom:10px;line-height:1.4}
+.modal-body{font-size:13px;color:rgba(200,185,165,.7);line-height:1.8;margin-bottom:22px}
+.modal-body b{color:var(--amber-l)}
+.modal-btn{display:block;width:100%;background:var(--amber);color:#fff;border:none;border-radius:24px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none;margin-bottom:10px}
+.modal-btn.ghost{background:transparent;border:1px solid var(--border-d);color:rgba(235,220,195,.7)}
+</style>
+</head>
+<body>
+
+<div class="demo-ribbon">這是 <b>3Q 為拾光堂建的示範版</b>・正式上線後可串綠界 / LINE Pay 自動收款</div>
+
+<nav>
+  <div class="nav-logo"><span>拾光堂</span>冷凍芋圓</div>
+  <button class="nav-cart" onclick="openCart()">
+    🛒 購物車<span class="cart-count" id="cartCount" style="display:none">0</span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">三重手工 · 冷凍鎖鮮 · 全台宅配</div>
+  <h1 class="hero-h1">在家就能煮<br>一碗<em>拾光堂</em>的<br>手工芋圓。</h1>
+  <p class="hero-sub">每天少量手作的芋圓，急速冷凍鎖住 Q 度。<br>低溫宅配到你家，水滾下鍋 3 分鐘，三重的味道全台都吃得到。</p>
+  <div class="trust-row">
+    <div class="trust"><span class="star">★</span> Google <b>4.7</b> 在地評價</div>
+    <div class="trust">🧊 冷凍鎖鮮</div>
+    <div class="trust">🚚 黑貓低溫宅配</div>
+  </div>
+  <a href="#menu" class="hero-cta">看冷凍芋圓 →</a>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="menu">
+  <div class="section-header">
+    <div class="section-tag">冷凍宅配商品</div>
+    <div class="section-h">把店裡的手工<br>裝進你家冷凍庫</div>
+  </div>
+  <div class="product-grid" id="grid"></div>
+
+  <div class="bundle">
+    <div class="bundle-tag">最划算 · 免運門檻</div>
+    <div class="bundle-h">三包任選・免運組</div>
+    <div class="bundle-sub">湊滿三包現省運費，冷凍庫備著，<br>想吃隨時煮，朋友來也端得出手。</div>
+    <div class="bundle-price"><del>NT$600</del> NT$540</div>
+    <button class="add-btn" style="padding:12px 26px;font-size:14px" onclick="addBundle()">加入免運組合</button>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how">
+  <div class="section-header">
+    <div class="section-tag">怎麼送到你家</div>
+    <div class="section-h">三步驟，<br>在家複刻拾光堂</div>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div><div class="step-title">線上下單</div><div class="step-desc">選好口味加入購物車，這頁就能結帳。正式版接綠界 / LINE Pay，刷卡轉帳都行。</div></div></div>
+    <div class="step"><div class="step-num">2</div><div><div class="step-title">低溫宅配到府</div><div class="step-desc">黑貓低溫冷凍配送，全程不斷鏈。北中南隔日到，芋圓 Q 度鎖得住。</div></div></div>
+    <div class="step"><div class="step-num">3</div><div><div class="step-title">水滾下鍋 3 分鐘</div><div class="step-desc">不用解凍，滾水直接下，浮起來再煮一下就好。配豆花、加冰、煮甜湯都行。</div></div></div>
+  </div>
+</section>
+
+<!-- OWN ASSET -->
+<section class="own">
+  <div class="own-tag">為什麼要有自己的店</div>
+  <div class="own-quote">這個網站，是<em>你自己的</em>。<br>平台改規則，<br>也動不了你一分。</div>
+  <p class="own-body">社群帳號建在別人的地盤，說停就停。<br>但這個官網、這份客人名單、這條冷凍宅配的收入線，是拾光堂自己的資產——沒有人能拿走。</p>
+</section>
+
+<footer>
+  <div class="footer-logo"><span>拾光堂</span>豆花研制所</div>
+  <div class="footer-tagline">三重手工豆花・冷凍芋圓全台宅配<br>我們堅持自己煮，這不是選擇，而是信念。</div>
+  <a href="#menu" class="footer-btn">🛒 開始選購</a>
+</footer>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-hd">
+    <div class="cart-hd-title">你的購物車</div>
+    <button class="cart-close" onclick="closeCart()">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-ft">
+    <div class="ship-note" id="shipNote"></div>
+    <div class="cart-total">
+      <span class="cart-total-lbl">小計</span>
+      <span class="cart-total-val" id="cartTotal">NT$0</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">前往結帳</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-emoji">🧊</div>
+    <div class="modal-h">示範版到這裡</div>
+    <div class="modal-body">這是 3Q 幫拾光堂做的<b>展示版</b>。<br>正式上線後，這一步會自動跳<b>綠界 / LINE Pay</b> 收款、自動開單給黑貓低溫宅配——客人付完錢，你只要出貨。</div>
+    <a href="#menu" class="modal-btn" onclick="closeModal()">繼續逛逛</a>
+    <button class="modal-btn ghost" onclick="closeModal()">關閉</button>
+  </div>
+</div>
+
+<script>
+const PRODUCTS = [
+  {id:'classic', emoji:'🟣', name:'招牌手工芋圓', badge:'人氣第一', desc:'真芋頭揉製，咬下去是綿密的芋香，不是香精。約 250g／包，2–3 人份。', price:180},
+  {id:'mix', emoji:'🍠', name:'綜合芋圓 ＋ 地瓜圓', badge:'雙色推薦', desc:'芋圓配地瓜圓，紫黃雙色好看又好吃，煮甜湯擺盤最討喜。約 300g／包。', price:220},
+  {id:'redbean', emoji:'🔴', name:'手工芋圓 ＋ 蜜紅豆', badge:'一鍋搞定', desc:'小火慢燉蜜紅豆配 Q 芋圓，加冰或豆花都絕配。約 300g／包。', price:220},
+  {id:'powder', emoji:'🟤', name:'厚切黑糖粉粿', badge:'店內招牌', desc:'每日手工研製不叫貨，軟 Q 不黏牙、黑糖香飽滿，很多人專程來買。約 250g／包。', price:180}
+];
+
+let cart = {};
+
+function money(n){return 'NT$'+n.toLocaleString()}
+
+function renderGrid(){
+  document.getElementById('grid').innerHTML = PRODUCTS.map(p=>`
+    <div class="pcard">
+      <div class="pcard-emoji">${p.emoji}</div>
+      <div class="pcard-body">
+        <div class="pcard-name">${p.name}</div>
+        <div class="pcard-badge">${p.badge}</div>
+        <div class="pcard-desc">${p.desc}</div>
+        <div class="pcard-foot">
+          <div class="pcard-price">${money(p.price)} <small>/ 包</small></div>
+          <button class="add-btn" onclick="addToCart('${p.id}')">＋ 加入</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function addToCart(id){
+  cart[id] = (cart[id]||0)+1;
+  updateCart();
+  const p = PRODUCTS.find(x=>x.id===id);
+  showToast(`已加入「${p.name}」`);
+}
+
+function addBundle(){
+  cart['classic']=(cart['classic']||0)+1;
+  cart['mix']=(cart['mix']||0)+1;
+  cart['redbean']=(cart['redbean']||0)+1;
+  updateCart();
+  showToast('已加入三包免運組合');
+  openCart();
+}
+
+function changeQty(id,d){
+  cart[id]=(cart[id]||0)+d;
+  if(cart[id]<=0) delete cart[id];
+  updateCart();
+}
+
+function cartCountNum(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function cartTotalNum(){return Object.entries(cart).reduce((s,[id,q])=>s+PRODUCTS.find(p=>p.id===id).price*q,0)}
+
+function updateCart(){
+  const count = cartCountNum();
+  const badge = document.getElementById('cartCount');
+  badge.textContent = count;
+  badge.style.display = count>0 ? 'flex':'none';
+
+  const items = document.getElementById('cartItems');
+  if(count===0){
+    items.innerHTML = '<div class="cart-empty">購物車是空的<br>挑一包芋圓吧 🟣</div>';
+  } else {
+    items.innerHTML = Object.entries(cart).map(([id,q])=>{
+      const p = PRODUCTS.find(x=>x.id===id);
+      return `<div class="ci">
+        <div class="ci-emoji">${p.emoji}</div>
+        <div class="ci-body"><div class="ci-name">${p.name}</div><div class="ci-price">${money(p.price)} × ${q}</div></div>
+        <div class="qty">
+          <button class="qty-btn" onclick="changeQty('${id}',-1)">−</button>
+          <span class="qty-n">${q}</span>
+          <button class="qty-btn" onclick="changeQty('${id}',1)">＋</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  const total = cartTotalNum();
+  document.getElementById('cartTotal').textContent = money(total);
+
+  // free shipping logic: 3+ packs OR NT$500+
+  const note = document.getElementById('shipNote');
+  if(count===0){ note.textContent=''; }
+  else if(count>=3 || total>=500){ note.className='ship-note'; note.textContent='🎉 已達免運門檻！'; }
+  else { note.className='ship-note far'; note.textContent=`再湊 ${3-count} 包（或 ${money(500-total)}）免運費`; }
+}
+
+function openCart(){document.getElementById('cartOverlay').classList.add('open');document.getElementById('cartDrawer').classList.add('open');}
+function closeCart(){document.getElementById('cartOverlay').classList.remove('open');document.getElementById('cartDrawer').classList.remove('open');}
+
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),1600);
+}
+
+function checkout(){
+  if(cartCountNum()===0){showToast('購物車還是空的喔');return;}
+  closeCart();
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');}
+
+renderGrid();
+updateCart();
+</script>
+</body>
+</html>
